@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    // ─── Output Settings ───────────────────────────────────────────────
+    // "target" tells TypeScript what version of JavaScript to produce.
+    // ES2022 is supported by all current Node.js versions (18+).
+    "target": "ES2022",
+
+    // "module" controls the import/export syntax in the compiled output.
+    // "NodeNext" uses Node.js native ES module resolution.
+    "module": "NodeNext",
+
+    // "moduleResolution" tells TypeScript HOW to find imported modules.
+    // "NodeNext" matches Node.js's own algorithm for resolving imports.
+    "moduleResolution": "NodeNext",
+
+    // "outDir" is where compiled .js files are written to.
+    // We keep compiled output separate from source code.
+    "outDir": "./dist",
+
+    // "rootDir" tells TypeScript where the source files live.
+    // This ensures the folder structure inside dist/ mirrors src/.
+    "rootDir": "./src",
+
+    // ─── Type Checking ─────────────────────────────────────────────────
+    // "strict" enables ALL strict type-checking options at once.
+    // This catches more bugs at compile time — always use this in new projects!
+    "strict": true,
+
+    // ─── Interoperability ──────────────────────────────────────────────
+    // "esModuleInterop" allows us to use `import express from 'express'`
+    // instead of `import * as express from 'express'`. Many npm packages
+    // use CommonJS (module.exports), and this flag bridges the gap.
+    "esModuleInterop": true,
+
+    // Allow importing .json files as modules
+    "resolveJsonModule": true,
+
+    // Skip type-checking of declaration files in node_modules.
+    // This speeds up compilation significantly.
+    "skipLibCheck": true,
+
+    // Generate .d.ts declaration files (useful if this were a library)
+    "declaration": true
+  },
+
+  // Only compile files inside src/
+  "include": ["src"],
+
+  // Never compile node_modules or the dist output folder
+  "exclude": ["node_modules", "dist"]
+}

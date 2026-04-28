@@ -1,0 +1,304 @@
+/**
+ * ============================================================================
+ * APPLICATION STYLES
+ * ============================================================================
+ *
+ * All styles for the file sharing app in a single file, organized by section.
+ * For a small application like this, one CSS file is perfectly fine. In larger
+ * apps, you might split styles per component (CSS Modules, styled-components)
+ * or use a utility framework (Tailwind CSS).
+ *
+ * CSS CUSTOM PROPERTIES (Variables):
+ * Defined on :root (the <html> element), they are accessible everywhere.
+ * Using variables for colors, spacing, and sizes ensures consistency and
+ * makes it easy to change the design by updating a single value.
+ * Syntax: --variable-name: value; then use with var(--variable-name)
+ * ============================================================================
+ */
+
+/* ─── CSS VARIABLES ─────────────────────────────────────────────────────────
+   Define all design tokens (colors, sizes, spacing) in one place.
+   Changing a variable here updates it everywhere it's used.
+   This is similar to constants in programming. */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #666666;
+  --color-border: #e0e0e0;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-drop-zone-bg: #fafafa;
+  --color-drop-zone-active: #eff6ff;
+  --color-drop-zone-border: #2563eb;
+
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --radius: 6px;
+  --max-width: 720px;
+}
+
+/* ─── GLOBAL RESET ──────────────────────────────────────────────────────────
+   Browsers apply default styles (margins, padding, font sizes) that vary
+   between browsers. A CSS reset removes these inconsistencies so your design
+   looks the same everywhere.
+
+   box-sizing: border-box makes width/height include padding and border.
+   Without it, a 200px-wide box with 20px padding is actually 240px wide.
+   border-box is the intuitive behavior and used by virtually all modern CSS. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+}
+
+/* ─── APP LAYOUT ────────────────────────────────────────────────────────────
+   Centers the content with a maximum width for readability.
+   On wide screens, the content won't stretch beyond max-width.
+   On narrow screens (mobile), the padding provides breathing room. */
+.app {
+  max-width: var(--max-width);
+  margin: 0 auto;       /* auto left/right margins = horizontal centering */
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+/* ─── HEADER ────────────────────────────────────────────────────────────────*/
+.app-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.app-header h1 {
+  font-size: 1.75rem;    /* rem = relative to root font size (16px default) */
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+}
+
+.app-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ─── FILE UPLOAD AREA ──────────────────────────────────────────────────────
+   The drop zone is styled as a dashed-border area that invites interaction.
+   It changes appearance on drag (hover-like effect) and during upload.
+
+   cursor: pointer signals to the user that this area is clickable.
+   transition creates a smooth animation when properties change (e.g., border color). */
+.file-upload-container {
+  margin-bottom: var(--spacing-xl);
+}
+
+.drop-zone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+  background-color: var(--color-drop-zone-bg);
+}
+
+/* When a file is being dragged over the zone, highlight it.
+   This visual feedback tells the user: "You can drop here!" */
+.drop-zone.dragging {
+  border-color: var(--color-drop-zone-border);
+  background-color: var(--color-drop-zone-active);
+}
+
+/* During upload, dim the area slightly to indicate it's busy */
+.drop-zone.uploading {
+  opacity: 0.7;
+  cursor: wait;    /* Changes cursor to a spinner/hourglass */
+}
+
+/* Hover effect — shows the zone is interactive even without dragging */
+.drop-zone:hover:not(.uploading) {
+  border-color: var(--color-text-muted);
+}
+
+.drop-zone-title {
+  font-size: 1rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.drop-zone-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* Hide the native file input — we trigger it programmatically from JS.
+   display: none completely removes it from the layout. */
+.file-input-hidden {
+  display: none;
+}
+
+/* ─── FILES SECTION ─────────────────────────────────────────────────────────*/
+.files-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+}
+
+/* ─── FILE LIST ─────────────────────────────────────────────────────────────
+   display: flex with flex-direction: column stacks items vertically.
+   gap creates space between items without margins on individual items.
+   Using gap instead of margin-bottom on children is cleaner — no need to
+   handle "last item has no bottom margin" with :last-child. */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ─── FILE ITEM ─────────────────────────────────────────────────────────────
+   Each file row uses flexbox to place info on the left and buttons on the right.
+   align-items: center vertically centers the content within the row. */
+.file-item {
+  display: flex;
+  justify-content: space-between;  /* Space between info and buttons */
+  align-items: center;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;    /* Allows text truncation in flex children */
+}
+
+/* File name — allow long names to truncate with ellipsis instead of breaking layout.
+   text-overflow: ellipsis shows "..." when the text is too long.
+   This requires overflow: hidden and white-space: nowrap to work. */
+.file-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-details {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── ACTION BUTTONS ────────────────────────────────────────────────────────
+   flex-shrink: 0 prevents buttons from shrinking when the file name is long. */
+.file-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+  margin-left: var(--spacing-md);
+}
+
+/* Base button styles shared by all buttons.
+   Buttons inherit NO useful styles from the browser, so we set everything:
+   font, padding, border, cursor, and colors. */
+.btn {
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;          /* Remove underline from <a> styled as button */
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.15s;
+}
+
+/* Download button — primary (blue) style */
+.btn-download {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-download:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Delete button — danger (red) style.
+   Red signals "destructive action" — a well-known UX convention. */
+.btn-delete {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: var(--color-danger-hover);
+}
+
+/* Disabled button state — reduced opacity + no pointer cursor.
+   The :disabled pseudo-class matches buttons with the disabled attribute. */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── EMPTY STATE ───────────────────────────────────────────────────────────
+   Shown when no files have been uploaded yet.
+   A good empty state tells the user what to do next. */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  color: var(--color-text-muted);
+}
+
+.empty-state p {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ─── STATUS MESSAGES ───────────────────────────────────────────────────────
+   For loading and error messages. */
+.status-message {
+  padding: var(--spacing-md);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.status-message.error {
+  color: var(--color-danger);
+}
+
+/* ─── RESPONSIVE DESIGN ────────────────────────────────────────────────────
+   @media queries let you apply different styles based on screen size.
+   On small screens (< 500px), we stack the file info and buttons vertically
+   instead of side by side, so nothing gets cut off.
+
+   "Mobile-first" vs "Desktop-first":
+   - Mobile-first: write base styles for mobile, add @media (min-width) for larger screens
+   - Desktop-first: write base styles for desktop, add @media (max-width) for smaller screens
+   We use desktop-first here as it's slightly easier to understand. */
+@media (max-width: 500px) {
+  .file-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .file-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1;              /* Buttons stretch to fill available width */
+    justify-content: center;
+  }
+}

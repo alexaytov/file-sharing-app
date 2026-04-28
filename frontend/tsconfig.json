@@ -1,0 +1,60 @@
+{
+  "compilerOptions": {
+    // ─── Output Settings ───────────────────────────────────────────────
+    // Target modern JavaScript. Vite handles compiling to older versions if needed.
+    "target": "ES2020",
+
+    // Use ESNext module syntax. Vite (powered by esbuild) handles the actual
+    // bundling and module transformation — TypeScript just type-checks.
+    "module": "ESNext",
+
+    // "bundler" resolution is designed for tools like Vite, Webpack, and esbuild.
+    // It allows imports without file extensions (import './App' instead of './App.js')
+    // because the bundler resolves them at build time.
+    "moduleResolution": "bundler",
+
+    // ─── Libraries ─────────────────────────────────────────────────────
+    // "lib" tells TypeScript which built-in type definitions to include.
+    // - ES2020: modern JavaScript features (Promise, Map, Set, etc.)
+    // - DOM: browser APIs (document, window, HTMLElement, etc.)
+    // - DOM.Iterable: allows iterating over DOM collections (NodeList, etc.)
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+
+    // ─── JSX ───────────────────────────────────────────────────────────
+    // "react-jsx" enables the new JSX transform introduced in React 17.
+    // This means you DON'T need `import React from 'react'` at the top of
+    // every file that uses JSX. The compiler automatically imports the
+    // JSX runtime. Older codebases use "react" which requires the manual import.
+    "jsx": "react-jsx",
+
+    // ─── Type Checking Only ────────────────────────────────────────────
+    // "noEmit" tells TypeScript: "Check my types, but don't produce any output files."
+    // Why? Vite's internal bundler (esbuild) compiles TypeScript much faster than tsc.
+    // So TypeScript is only used for type-checking (catching errors), not for compilation.
+    // This is a common pattern in modern frontend toolchains.
+    "noEmit": true,
+
+    // ─── Strict Mode ───────────────────────────────────────────────────
+    // Enables all strict type-checking options. Same as the backend config.
+    "strict": true,
+
+    // ─── Additional Checks ─────────────────────────────────────────────
+    // Ensures consistent casing in import paths (important on case-insensitive
+    // file systems like macOS, where 'App.tsx' and 'app.tsx' are the same file
+    // but would be different on Linux)
+    "forceConsistentCasingInFileNames": true,
+
+    // Allow default imports from modules that don't explicitly export a default.
+    // Needed for some React ecosystem packages.
+    "allowImportingTsExtensions": true,
+
+    // Skip type-checking node_modules for faster compilation
+    "skipLibCheck": true,
+
+    // Allow JavaScript files alongside TypeScript (some libraries need this)
+    "allowJs": true
+  },
+
+  // Only type-check files inside src/
+  "include": ["src"]
+}
